@@ -234,6 +234,8 @@ function rootfs_qcow2_fedora()
 	if [ ! -e $DOWNLOAD/$UBUNTU_BASE_PACKAGE ]; then
 		color_echo "Download ubuntu base qcow2 package"
 		wget $URL -P $DOWNLOAD
+
+		color_echo "Please run qcow2 images first for init."
 		exit
 	fi
 
@@ -242,6 +244,9 @@ function rootfs_qcow2_fedora()
 
 		qemu-img resize $ROOTFS_TARGET_TYPE +10G
 		virt-customize -a $ROOTFS_TARGET_TYPE				\
+			--install cloud-utils-growpart				\
+			--run-command 'growpart /dev/sda 4'			\
+			--run-command 'pvresize /dev/sda4'			\
 			--upload $DEFAULT_SETTING:/root/$DEFAULT_SETTING	\
 			--run-command "chmod +x /root/$DEFAULT_SETTING"		\
 			--run-command "/root/$DEFAULT_SETTING"			\

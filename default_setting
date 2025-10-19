@@ -34,6 +34,16 @@ if [ -f /etc/debian_version ]; then
 	" > /etc/systemd/network/eth.network
 
 	systemctl enable systemd-networkd
+
+	## Disabled boot wait for network
+	echo "
+network:
+    version: 2
+    ethernets:
+        enp0s3:
+            dhcp4: true
+            optional: true
+        " > /etc/netplan/50-cloud-init.yaml
 elif [ -f /etc/redhat-release ] || [ -f /etc/fedora-release ]; then
 	## Set the storage space of root directory to the maximum free storage
 	lvextend -l +100%FREE --resizefs /dev/mapper/systemVG-LVRoot

@@ -49,7 +49,7 @@ elif [ -f /etc/redhat-release ] || [ -f /etc/fedora-release ]; then
 	lvextend -l +100%FREE --resizefs /dev/mapper/systemVG-LVRoot
 
 	## Login root user automatically
-	sed -i "s/-o '-- \\\\\\\u'/-a root/" /lib/systemd/system/serial-getty@.service
+	sed -i 's/ --keep-baud / -a root --keep-baud /' /lib/systemd/system/serial-getty@.service
 fi
 
 ## Modify host name

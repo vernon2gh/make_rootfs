@@ -58,6 +58,9 @@ echo "test-pc" > /etc/hostname
 ## Set terminal color
 echo "export TERM=xterm-256color" >> /root/.bashrc
 
+## Allow root to login via SSH
+echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
+
 ## Auto mount share directory
 echo "
 [Unit]

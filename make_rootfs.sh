@@ -234,8 +234,8 @@ function rootfs_qcow2_ubuntu()
 function rootfs_qcow2_fedora()
 {
 	color_echo "Get fedora-base qcow2 URL"
-	VERSION=42
-	URL=https://download.fedoraproject.org/pub/fedora/linux/releases/${VERSION}/Server/${ARCH}/images/Fedora-Server-Guest-Generic-${VERSION}-1.1.${ARCH}.qcow2
+	VERSION=45
+	URL=https://download.fedoraproject.org/pub/fedora/linux/releases/${VERSION}/Server/${ARCH}/images/Fedora-Server-Guest-Generic-${VERSION}-1.4.${ARCH}.qcow2
 
 	ROOTFS_NAME=fedora
 	ROOTFS_TYPE=qcow2

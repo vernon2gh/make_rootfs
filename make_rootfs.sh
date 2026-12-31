@@ -155,9 +155,13 @@ function rootfs_only()
 	fi
 
 	color_echo "Install software by overlay"
-	if [ ! -z $(find $OVERLAY -mindepth 1 -maxdepth 1) ]; then
-		sudo cp -r $OVERLAY/* $MOUNT_POINT
-	fi
+	for entry in $OVERLAY/*; do
+		[ -e $entry ] || continue
+		case ${entry##*/} in
+			bin|sbin|lib|lib64) continue ;;
+		esac
+		sudo cp -a $entry $MOUNT_POINT/
+	done
 
 	sudo umount $MOUNT_POINT
 
@@ -167,14 +171,22 @@ function rootfs_only()
 function rootfs_qcow2_common()
 {
 	color_echo "Install software by overlay"
-	if [ ! -z $(find $OVERLAY -mindepth 1 -maxdepth 1) ]; then
-		virt-copy-in -a $ROOTFS_TARGET_TYPE $OVERLAY/* /
+	local entries=()
+	for entry in $OVERLAY/*; do
+		[ -e $entry ] || continue
+		case ${entry##*/} in
+			bin|sbin|lib|lib64) continue ;;
+		esac
+		entries+=($entry)
+	done
+	if [ ${#entries[@]} -gt 0 ]; then
+		virt-copy-in -a $ROOTFS_TARGET_TYPE ${entries[@]} /
 	fi
 
 	color_echo "Generate initramfs image"
 	KV=$(find $OVERLAY/lib/modules -maxdepth 1 -mindepth 1 -type d -printf '%f\n' 2> /dev/null)
 	if [ ! -z "$KV" ]; then
-		sudo dracut -f -k $OVERLAY/lib/modules/$KV out/$GUEST-initramfs.img $KV 2> /dev/null
+		dracut -f -k $OVERLAY/lib/modules/$KV out/$GUEST-initramfs.img $KV 2> /dev/null
 	fi
 }
 

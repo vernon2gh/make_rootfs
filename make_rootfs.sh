@@ -182,12 +182,6 @@ function rootfs_qcow2_common()
 	if [ ${#entries[@]} -gt 0 ]; then
 		virt-copy-in -a $ROOTFS_TARGET_TYPE ${entries[@]} /
 	fi
-
-	color_echo "Generate initramfs image"
-	KV=$(find $OVERLAY/lib/modules -maxdepth 1 -mindepth 1 -type d -printf '%f\n' 2> /dev/null)
-	if [ ! -z "$KV" ]; then
-		dracut -f -k $OVERLAY/lib/modules/$KV out/$GUEST-initramfs.img $KV 2> /dev/null
-	fi
 }
 
 function rootfs_qcow2_ubuntu()
